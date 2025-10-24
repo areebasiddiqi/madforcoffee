@@ -3,8 +3,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+import { SEO } from "@/components/SEO";
 
 const Contact = () => {
   const handleSubmit = (e: React.FormEvent) => {
@@ -15,8 +16,31 @@ const Contact = () => {
     });
   };
 
+  const contactSchema = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Mad for Chocolate",
+    "telephone": "+15551234567",
+    "email": "hello@madforchocolate.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "123 Cocoa Street",
+      "addressLocality": "Bayonne",
+      "addressRegion": "NJ",
+      "postalCode": "07002",
+      "addressCountry": "US"
+    }
+  };
+
   return (
     <div className="min-h-screen py-12">
+      <SEO
+        title="Contact Us - Visit Our Café in Bayonne, NJ"
+        description="Visit Mad for Chocolate at 123 Cocoa Street, Bayonne, NJ. Call (555) 123-4567 or message us on WhatsApp. Open daily with extended weekend hours."
+        keywords="contact Mad for Chocolate, Bayonne café location, chocolate shop hours, visit café Bayonne NJ, directions"
+        schema={contactSchema}
+      />
+      
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
           <h1 className="text-4xl md:text-5xl font-bold mb-8 text-center text-[hsl(var(--chocolate-dark))]">
@@ -34,7 +58,7 @@ const Contact = () => {
                       <h3 className="font-semibold mb-1">Location</h3>
                       <p className="text-muted-foreground">
                         123 Cocoa Street<br />
-                        Sweet City, SC 12345
+                        Bayonne, NJ 07002
                       </p>
                     </div>
                   </div>
@@ -142,17 +166,30 @@ const Contact = () => {
           </div>
 
           {/* Map */}
-          <div className="rounded-lg overflow-hidden shadow-elegant h-[400px] bg-muted">
+          <div className="rounded-lg overflow-hidden shadow-elegant h-[400px] bg-muted mb-6">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.9663095343008!2d-74.00425878428698!3d40.74076684379132!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259bf5c1654f3%3A0xc80f9cfce5383d5d!2sGoogle!5e0!3m2!1sen!2sus!4v1234567890123!5m2!1sen!2sus"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.9663095343008!2d-74.11431668459391!3d40.668741479338845!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDQwJzA3LjUiTiA3NMKwMDYnNTEuNSJX!5e0!3m2!1sen!2sus!4v1234567890123!5m2!1sen!2sus"
               width="100%"
               height="100%"
               style={{ border: 0 }}
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="Mad for Chocolate Location"
+              title="Mad for Chocolate Location - 123 Cocoa Street, Bayonne, NJ"
             />
+          </div>
+          
+          <div className="text-center">
+            <a 
+              href="https://g.page/r/YOUR_GOOGLE_BUSINESS_ID" 
+              target="_blank" 
+              rel="noopener noreferrer"
+            >
+              <Button variant="outline" size="lg">
+                <MapPin className="mr-2 h-5 w-5" />
+                Get Directions on Google Maps
+              </Button>
+            </a>
           </div>
         </div>
       </div>

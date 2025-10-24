@@ -1,6 +1,14 @@
+import { SEO } from "@/components/SEO";
+
 const About = () => {
   return (
     <div className="min-h-screen py-12">
+      <SEO
+        title="About Us - Our Story & Passion for Chocolate"
+        description="Discover the story behind Mad for Chocolate, Bayonne's premier chocolate café. Learn about our passion for premium ingredients, handcrafted desserts, and community."
+        keywords="about Mad for Chocolate, Bayonne chocolate café story, artisan desserts, premium chocolate, local café Bayonne"
+      />
+      
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
           <h1 className="text-4xl md:text-5xl font-bold mb-8 text-center text-[hsl(var(--chocolate-dark))]">
@@ -11,7 +19,7 @@ const About = () => {
             <div className="relative h-[400px] rounded-lg overflow-hidden shadow-elegant mb-8">
               <img
                 src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200&q=80"
-                alt="Café interior"
+                alt="Mad for Chocolate café interior with cozy seating"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -19,7 +27,7 @@ const About = () => {
             <div className="space-y-6 text-muted-foreground leading-relaxed">
               <p className="text-lg">
                 Mad for Chocolate began with a simple passion: creating the perfect chocolate
-                experience. What started as a small café in Sweet City has grown into a beloved
+                experience. What started as a small café in Bayonne has grown into a beloved
                 destination for chocolate lovers everywhere.
               </p>
 
