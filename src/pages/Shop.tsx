@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ProductCard } from "@/components/ProductCard";
 import { products } from "@/data/products";
 import { Button } from "@/components/ui/button";
+import { SEO } from "@/components/SEO";
 
 const Shop = () => {
   const [filter, setFilter] = useState<"all" | "dessert" | "drink" | "gift">("all");
@@ -10,8 +11,34 @@ const Shop = () => {
     ? products
     : products.filter(p => p.category === filter);
 
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "itemListElement": products.map((product, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "item": {
+        "@type": "Product",
+        "name": product.name,
+        "description": product.description,
+        "image": product.image,
+        "offers": {
+          "@type": "Offer",
+          "price": product.price,
+          "priceCurrency": "USD"
+        }
+      }
+    }))
+  };
+
   return (
     <div className="min-h-screen py-12">
+      <SEO
+        title="Shop - Desserts, Hot Chocolate & Coffee"
+        description="Browse our menu of handcrafted chocolate desserts, premium hot chocolate, artisan coffee, and gift boxes. Order online for pickup or delivery in Bayonne, NJ."
+        keywords="order desserts online Bayonne, hot chocolate delivery, chocolate café menu, brownie delivery NJ, coffee shop menu"
+        schema={productSchema}
+      />
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-bold mb-4 text-[hsl(var(--chocolate-dark))]">

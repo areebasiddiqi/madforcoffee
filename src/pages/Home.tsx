@@ -3,12 +3,70 @@ import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/ProductCard";
 import { products } from "@/data/products";
 import { ArrowRight } from "lucide-react";
+import { SEO } from "@/components/SEO";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { LoyaltyBanner } from "@/components/LoyaltyBanner";
+import { SocialFeed } from "@/components/SocialFeed";
+import { ReviewPrompt } from "@/components/ReviewPrompt";
 
 const Home = () => {
   const featuredProducts = products.filter(p => p.featured);
 
+  const localBusinessSchema = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Mad for Chocolate",
+    "image": "https://images.unsplash.com/photo-1511920170033-f8396924c348?w=1200&q=80",
+    "@id": "https://madforchocolate.com",
+    "url": "https://madforchocolate.com",
+    "telephone": "+15551234567",
+    "priceRange": "$5-$25",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "123 Cocoa Street",
+      "addressLocality": "Bayonne",
+      "addressRegion": "NJ",
+      "postalCode": "07002",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 40.6687,
+      "longitude": -74.1143
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "08:00",
+        "closes": "20:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Saturday", "Sunday"],
+        "opens": "09:00",
+        "closes": "21:00"
+      }
+    ],
+    "servesCuisine": "Desserts, Coffee, Chocolate",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "287"
+    }
+  };
+
   return (
     <div className="min-h-screen">
+      <SEO
+        title="Artisan Desserts & Premium Hot Chocolate"
+        description="Indulge in handcrafted desserts, premium hot chocolate, and artisan coffee at Mad for Chocolate in Bayonne, NJ. Order online from Sweet City's favorite chocolate café where every bite melts your heart."
+        keywords="chocolate café Bayonne NJ, hot chocolate near me, dessert café Bayonne, best coffee shop Bayonne, chocolate desserts NJ, brownie sundae, lava cake, artisan coffee"
+        schema={localBusinessSchema}
+      />
+      
+      <WhatsAppButton />
+      <LoyaltyBanner />
       {/* Hero Section */}
       <section className="relative h-[600px] flex items-center justify-center overflow-hidden">
         <div
@@ -95,6 +153,16 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Social Media Feed */}
+      <SocialFeed />
+
+      {/* Review Prompt */}
+      <section className="py-16">
+        <div className="container mx-auto px-4 max-w-2xl">
+          <ReviewPrompt />
+        </div>
+      </section>
+
       {/* Newsletter */}
       <section className="py-16 bg-gradient-chocolate text-primary-foreground">
         <div className="container mx-auto px-4 text-center">
@@ -107,6 +175,7 @@ const Home = () => {
               type="email"
               placeholder="Enter your email"
               className="flex-1 px-4 py-2 rounded-md text-foreground"
+              aria-label="Email address"
             />
             <Button variant="secondary" size="lg">
               Subscribe

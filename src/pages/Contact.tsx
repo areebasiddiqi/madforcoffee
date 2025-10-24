@@ -47,7 +47,28 @@ const Contact = () => {
                     <Phone className="h-6 w-6 text-[hsl(var(--chocolate-dark))] flex-shrink-0 mt-1" />
                     <div>
                       <h3 className="font-semibold mb-1">Phone</h3>
-                      <p className="text-muted-foreground">(555) 123-4567</p>
+                      <a href="tel:+15551234567" className="text-muted-foreground hover:text-[hsl(var(--chocolate-dark))]">
+                        (555) 123-4567
+                      </a>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardContent className="p-6">
+                  <div className="flex items-start gap-4">
+                    <MessageCircle className="h-6 w-6 text-[hsl(var(--chocolate-dark))] flex-shrink-0 mt-1" />
+                    <div>
+                      <h3 className="font-semibold mb-1">WhatsApp</h3>
+                      <a 
+                        href="https://wa.me/15551234567" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="text-muted-foreground hover:text-[hsl(var(--chocolate-dark))]"
+                      >
+                        Message Us
+                      </a>
                     </div>
                   </div>
                 </CardContent>
@@ -59,7 +80,9 @@ const Contact = () => {
                     <Mail className="h-6 w-6 text-[hsl(var(--chocolate-dark))] flex-shrink-0 mt-1" />
                     <div>
                       <h3 className="font-semibold mb-1">Email</h3>
-                      <p className="text-muted-foreground">hello@madforchocolate.com</p>
+                      <a href="mailto:hello@madforchocolate.com" className="text-muted-foreground hover:text-[hsl(var(--chocolate-dark))]">
+                        hello@madforchocolate.com
+                      </a>
                     </div>
                   </div>
                 </CardContent>
