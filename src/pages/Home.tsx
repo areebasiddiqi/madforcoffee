@@ -19,11 +19,11 @@ const Home = () => {
     "image": "https://images.unsplash.com/photo-1511920170033-f8396924c348?w=1200&q=80",
     "@id": "https://madforchocolate.com",
     "url": "https://madforchocolate.com",
-    "telephone": "+15551234567",
+    "telephone": "+12014376767",
     "priceRange": "$5-$25",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "123 Cocoa Street",
+      "streetAddress": "985 Avenue C",
       "addressLocality": "Bayonne",
       "addressRegion": "NJ",
       "postalCode": "07002",

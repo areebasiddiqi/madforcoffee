@@ -44,15 +44,26 @@ export const Footer = () => {
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li className="flex items-center gap-2">
                 <Phone className="h-4 w-4" />
-                <span>(555) 123-4567</span>
+                <a href="tel:+12014376767" className="hover:text-foreground transition-colors">
+                  (201) 437-6767
+                </a>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4" />
-                <span>hello@madforchocolate.com</span>
+                <a href="mailto:info@madforchocolate.com" className="hover:text-foreground transition-colors">
+                  info@madforchocolate.com
+                </a>
               </li>
               <li className="flex items-center gap-2">
                 <MapPin className="h-4 w-4" />
-                <span>123 Cocoa Street, Sweet City</span>
+                <a 
+                  href="https://maps.google.com/?q=985+Avenue+C,+Bayonne,+NJ+07002" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="hover:text-foreground transition-colors"
+                >
+                  985 Avenue C, Bayonne, NJ 07002
+                </a>
               </li>
             </ul>
           </div>
@@ -61,18 +72,20 @@ export const Footer = () => {
             <h3 className="font-semibold mb-4">Follow Us</h3>
             <div className="flex gap-4">
               <a
-                href="https://instagram.com"
+                href="https://instagram.com/madforchocolatecafe"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-[hsl(var(--chocolate-dark))] transition-colors"
+                aria-label="Follow us on Instagram"
               >
                 <Instagram className="h-5 w-5" />
               </a>
               <a
-                href="https://facebook.com"
+                href="https://facebook.com/madforchocolatecafe"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-[hsl(var(--chocolate-dark))] transition-colors"
+                aria-label="Follow us on Facebook"
               >
                 <Facebook className="h-5 w-5" />
               </a>

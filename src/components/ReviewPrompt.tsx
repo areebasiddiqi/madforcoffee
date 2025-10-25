@@ -2,7 +2,7 @@ import { Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export const ReviewPrompt = () => {
-  const googleReviewUrl = "https://g.page/r/YOUR_GOOGLE_BUSINESS_ID/review"; // Replace with actual Google Business review link
+  const googleReviewUrl = "https://g.page/r/CfxYOUR_PLACE_ID/review"; // Google Business review link - update with actual Place ID
 
   return (
     <div className="bg-card border rounded-lg p-6 text-center shadow-elegant">
