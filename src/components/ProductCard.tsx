@@ -18,8 +18,9 @@ export const ProductCard = ({ product }: ProductCardProps) => {
         <div className="relative overflow-hidden aspect-square">
           <img
             src={product.image}
-            alt={product.name}
+            alt={`${product.name} - ${product.description} - Available at Mad for Chocolate in Bayonne, NJ`}
             className="object-cover w-full h-full group-hover:scale-110 transition-transform duration-500"
+            loading="lazy"
           />
           {product.featured && (
             <div className="absolute top-2 right-2 bg-[hsl(var(--caramel))] text-primary px-2 py-1 rounded-md text-xs font-semibold">

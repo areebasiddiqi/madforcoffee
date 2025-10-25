@@ -20,12 +20,24 @@ export const SEO = ({
   schema,
 }: SEOProps) => {
   const fullTitle = `${title} | Mad for Chocolate - Bayonne, NJ`;
+  const currentUrl = typeof window !== 'undefined' ? window.location.href : url;
   
   return (
     <Helmet>
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
       <meta name="keywords" content={keywords} />
+      <link rel="canonical" href={currentUrl} />
+      
+      {/* Viewport and Mobile Optimization */}
+      <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+      <meta name="theme-color" content="#5D3A1A" />
+      
+      {/* Geo Tags for Local SEO */}
+      <meta name="geo.region" content="US-NJ" />
+      <meta name="geo.placename" content="Bayonne" />
+      <meta name="geo.position" content="40.668741;-74.114316" />
+      <meta name="ICBM" content="40.668741, -74.114316" />
       
       {/* Open Graph / Facebook */}
       <meta property="og:type" content={type} />
