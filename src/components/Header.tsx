@@ -24,6 +24,12 @@ export const Header = () => {
           <Link to="/shop" className="text-sm font-medium hover:text-[hsl(var(--chocolate-medium))] transition-colors">
             Shop
           </Link>
+          <Link to="/custom-drink" className="text-sm font-medium hover:text-[hsl(var(--chocolate-medium))] transition-colors">
+            Custom Drink
+          </Link>
+          <Link to="/custom-dessert" className="text-sm font-medium hover:text-[hsl(var(--chocolate-medium))] transition-colors">
+            Custom Dessert
+          </Link>
           <Link to="/about" className="text-sm font-medium hover:text-[hsl(var(--chocolate-medium))] transition-colors">
             About Us
           </Link>
