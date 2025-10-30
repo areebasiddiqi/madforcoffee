@@ -52,6 +52,24 @@ export const DrinkBuilder = () => {
       price: calculateTotal(),
       image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400&q=80",
       category: 'drink',
+      customizations: {
+        type: 'drink',
+        base: customization.base?.name || null,
+        size: customization.size?.name || null,
+        temperature: customization.temperature || null,
+        sweetness: customization.sweetness || null,
+        milk: customization.milk?.name || null,
+        sauces: customization.sauces.map(s => s.name),
+        addons: customization.addons.map(a => a.name),
+        powders: customization.powders.map(p => p.name),
+        prices: {
+          base: customization.size?.price || 0,
+          milk: customization.milk?.price || 0,
+          sauces: customization.sauces.reduce((sum, s) => sum + s.price, 0),
+          addons: customization.addons.reduce((sum, a) => sum + a.price, 0),
+          powders: customization.powders.reduce((sum, p) => sum + p.price, 0),
+        }
+      }
     });
 
     toast.success("Added to cart!");

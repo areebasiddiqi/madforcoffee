@@ -8,7 +8,6 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { LoyaltyBanner } from "@/components/LoyaltyBanner";
 import { SocialFeed } from "@/components/SocialFeed";
 import { ReviewPrompt } from "@/components/ReviewPrompt";
-
 const Home = () => {
   const featuredProducts = products.filter(p => p.featured);
 
@@ -170,17 +169,7 @@ const Home = () => {
           <p className="mb-8 opacity-90">
             Subscribe to get updates on new launches, special offers, and chocolate secrets
           </p>
-          <div className="max-w-md mx-auto flex gap-2">
-            <input
-              type="email"
-              placeholder="Enter your email"
-              className="flex-1 px-4 py-2 rounded-md text-foreground"
-              aria-label="Email address"
-            />
-            <Button variant="secondary" size="lg">
-              Subscribe
-            </Button>
-          </div>
+
         </div>
       </section>
     </div>

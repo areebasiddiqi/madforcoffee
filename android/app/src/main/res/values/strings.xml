@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Mad4Coco</string>
+    <string name="title_activity_main">Mad4Coco</string>
+    <string name="package_name">com.mad4coco.app</string>
+    <string name="custom_url_scheme">com.mad4coco.app</string>
+</resources>

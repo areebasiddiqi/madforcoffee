@@ -46,6 +46,19 @@ export const DessertBuilder = () => {
       price: calculateTotal(),
       image: "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400&q=80",
       category: 'dessert',
+      customizations: {
+        type: 'dessert',
+        base: customization.base?.name || null,
+        spreads: customization.spreads.map(s => s.name),
+        toppings: customization.toppings.map(t => t.name),
+        iceCream: customization.iceCream?.name || null,
+        prices: {
+          base: customization.base?.price || 0,
+          spreads: customization.spreads.reduce((sum, s) => sum + s.price, 0),
+          toppings: customization.toppings.reduce((sum, t) => sum + t.price, 0),
+          iceCream: customization.iceCream?.price || 0,
+        }
+      }
     });
 
     toast.success("Added to cart!");

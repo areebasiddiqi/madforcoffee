@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "564376782497",
+    "project_id": "mad4coco",
+    "storage_bucket": "mad4coco.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:564376782497:android:1f08fb6f6a29497177d2e0",
+        "android_client_info": {
+          "package_name": "com.mad4coco.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBQGZSkjgXQ92WZMCo4SjaOZqQkzKG1g_Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
